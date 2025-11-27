@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>a marvelous website</title>
+    <meta name="author" content="Adtile">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inconsolata&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat&display=swap');
+    </style>
+</head>
+
+<body>
+    <div class="quote-container">
+        <button class="arrow left">&#8592;</button>
+        <div class="quote-box">
+            <p class="quote">Use the arrows to cycle through various dialogues about the use of AI tools in creative writing.</p>
+            <p class="author"></p>
+        </div>
+        <button class="arrow right">&#8594;</button>
+        </div>
+
+    <script>
+const quotes = [
+  {
+    text: "I think in general, AI or language models should not be utilized for creative and artistic endeavors. Though it may get to a point where AI can create art that seems human, I think it is hard to derive meaning from something created by a computer.",
+    author: "Anonymous",
+    link: "#"
+  },
+  {
+    text: "Creativity can’t happen without sentience, and there are now arguments that some AIs are indeed sentient. If that is true now or in the future, then creativity might be possible. I view this possibility with a certain dreadful fascination.",
+    author: "Stephen King, New York Times Bestselling Author",
+    link: "https://mashable.com/article/stephen-king-ai-fiction?test_uuid=04wb5avZVbBe1OWK6996faM&test_variant=a"
+  },
+  {
+    text: "AI is worrying a lot of people. I'm too old to get too worried about this stuff. But if I were 30, I'd be worried. If I were a graphic designer, I would be worried.",
+    author: "Margaret Atwood, New York Times Bestselling Author",
+    link: "https://www.reuters.com/lifestyle/margaret-atwood-unworried-by-ai-continues-prolific-writing-career-2024-10-28/"
+  },
+  {
+    text: "Many of my books have been stolen to train AI tools, without my permission, and I believe that generative AI as it currently exists is unethical and destructive.",
+    author: "Anonymous",
+    link: "#"
+  },
+  {
+    text: "A central element of creative writing is the originality of the work and operation of creation. I think that those truly passionate about delving into a field of creative writing appreciate the absence of AI and pure authenticity of ‘imperfect’ work. AI should be taught, but it should not replace human creation.",
+    author: "Emerson Eickholt, Duke English Student",
+    link: "https://english.duke.edu/news/ai-rise-or-fall-creative-writing"
+  },
+  {
+    text: "From my experiments, it’s obvious that ChatGPT’s current level of literary sophistication is weak–it is cliche-prone and generally unconvincing–but who knows how it will develop? Copyright issues aside, we have to ask ourselves: what will be lost when algorithms replace human creativity?",
+    author: "Bernardine Evaristo, Booker Prize-Winning Author",
+    link: "https://www.theguardian.com/books/2023/nov/11/chatgpt-needs-to-be-tamed-bernardine-evaristo-jeanette-winterson-put-ai-to-the-test"
+  },
+  {
+    text: "AI is fine for technical, business writing but should stay out of academia and creative pursuits. AI should not replace creativity, how can you enjoy the creative process if you have a machine do it for you?",
+    author: "Anonymous",
+    link: "#"
+  },
+  {
+    text: "Being AI positive means seeing AI as a creative partner—like an enthusiastic writing assistant who's read a huge amount of material but needs guidance to stay on track. I believe we're living through a fascinating moment in the history of storytelling. Throughout time, writers have adapted to new tools from the printing press to word processors to video cameras. Each shift probably felt scary at first, but ultimately gave writers more freedom to focus on what matters most: crafting meaningful stories that inspire, engage, and transform others.",
+    author: "Jennifer Lewy, AI Positive Author",
+    link: "https://blog.writetheworld.org/how-to-use-ai-to-support-creative-writing-jennifer-lewy"
+  },
+  {
+    text: "I use it for almost every part of the process. Though I do the majority of work myself, AI is really great at helping me to organize my thoughts, prompt new ideas, and streamline my work. AI is the ultimate writing buddy and assistant.",
+    author: "Anonymous",
+    link: "#"
+  },
+  {
+    text: "AI poses a real threat to our creative faculties. When we offload the generation of ideas, images, and language to an LLM, we are, to quote Duke professor Thoman Pfau, ‘actively ceding agency’ to a machine–and thus depriving ourselves of the inherent goods that come from exercising our own creativity.",
+    author: "Will Brewbaker, Duke Professor of Creative Writing",
+    link: "https://english.duke.edu/news/ai-rise-or-fall-creative-writing"
+  },
+  {
+    text: "I don’t mind people using AI for writing papers for school or something like that, but for writing that actually matters and is meant to have meaning/make an impact, AI should never be used, especially because it steals from the hard work of human creators.",
+    author: "Anonymous",
+    link: "#"
+  },
+  {
+    text: "I don’t think the human-written word is doomed. In fact, thanks to the rise of A.I., I’m convinced that books written by real people are going to become more important than ever.",
+    author: "James Patterson, New York Times Bestselling Author",
+    link: "https://jamespatterson.substack.com/p/me-myself-and-ai"
+  },
+  {
+    text: "The great era of the novel is over. You could say the same for film. Every last one of the top 10 grossing films last year were sequels or reboots. The Mill on the Floss of AI art hasn’t been written yet. The Wizard of Oz of AI art hasn’t been filmed yet. AI art is new. The formulas that strangle creativity don’t exist yet. AI art hasn’t been converted into a set of user-driven algorithms. There are no gatekeepers. There are no gates. The garden hasn’t been built yet. We are at the very beginning. The glimpses we see of its possibilities are just glimpses.",
+    author: "Stephen Marche, Author",
+    link: "https://www.theguardian.com/books/2023/nov/11/chatgpt-needs-to-be-tamed-bernardine-evaristo-jeanette-winterson-put-ai-to-the-test"
+  },
+  {
+    text: "It’s unethical to write an entire book. But I would be interested in using it to brainstorm copy for ads and blurbs.",
+    author: "Anonymous",
+    link: "#"
+  },
+  {
+    text: "GenAI is terrifying. It is terrifying as an artist to watch my creations, and the creations of others, be consumed and regurgitated by platforms with no guardrails, no watermarks, and no legislation. No compensation. No licensing. No acknowledgement of who is being stolen from, and what the intention of the theft is: Replacement.",
+    author: "Victoria Aveyard, New York Times Bestselling Author",
+    link: "https://victoriaaveyard.substack.com/p/an-open-letter"
+  },
+  {
+    text: "I believe it is important for writers, just like everyone else, to embrace the new future in which we find ourselves. Resistance born of denial ultimately harms no one more than ourselves. Just as the Internet was a shatterpoint that forever altered the world in my early teens, AI will certainly unfold in ways both good and bad.",
+    author: "K.M. Weiland, Award-Winning International Author",
+    link: "https://www.helpingwritersbecomeauthors.com/impact-of-ai-on-fiction-writing/"
+  },
+  {
+    text: "One thing that worries me is the lack of cultural diversity in the programming of AI algorithms. If AI is going to become writers’ ride-or-die best friend in the future, what does that mean for writers who have diverse and unorthodox stories to tell? Will it be harder for them to compete?",
+    author: "Monica Ali, Best of Young British Novelists Winning Author",
+    link: "https://www.theguardian.com/commentisfree/2023/dec/01/would-i-use-ai-to-write-my-novels-id-get-better-results-from-a-monkey-with-an-iphone"
+  },
+  {
+    text: "I have been writing all of my life. I love the process and I love that every book is a new challenge full of learning opportunities. Even if AI was ethical, not harmful to the environment, and not trying to destroy people’s livelihoods, I would not use it. I would not rob myself of the joy and the learning opportunities that come with writing and the creative process.",
+    author: "Anonymous",
+    link: "#"
+  },
+  {
+    text: "Great books are generally written by those who spend their careers and, indeed, their lives, learning and perfecting their crafts. To preserve our literature, authors must have the ability to control if and how their works are used by generative AI.",
+    author: "Mary Rasenberger, CEO of the Authors Guild",
+    link: "https://www.theguardian.com/books/2023/sep/20/authors-lawsuit-openai-george-rr-martin-john-grisham"
+  },
+  {
+    text: "While I use AI for help on some parts of my writing, at least 99 percent of what I write comes from my own thoughts. I occasionally use AI to give me ideas, but I always make final decisions myself.",
+    author: "Anonymous",
+    link: "#"
+  },
+  {
+    text: "I would love to work with AI on a piece of fiction. We could share the royalties, and the AI money could fund more women to get involved in AI research and application. The real problem is not that AI is writing, or will write, or can write. The problem is who is writing the AI programs and designing the algorithms. Who is setting the terms of the research? Who is deciding what matters? Mainly men. That’s a problem because the world is not made up of mainly men.",
+    author: "Jeanette Winterson, Award-Winning Author",
+    link: "https://www.theguardian.com/books/2023/nov/11/chatgpt-needs-to-be-tamed-bernardine-evaristo-jeanette-winterson-put-ai-to-the-test"
+  }
+];
+
+let index = 0;
+const quoteBox = document.querySelector(".quote-box");
+const quoteEl = document.querySelector(".quote");
+const authorEl = document.querySelector(".author");
+
+function showQuote(i) {
+  quoteBox.style.opacity = 0; // fade out
+  setTimeout(() => {
+    quoteEl.textContent = `“${quotes[i].text}”`;
+    authorEl.innerHTML = `<a href="${quotes[i].link}" target="_blank">${quotes[i].author}</a>`;
+    quoteBox.style.opacity = 1; // fade in
+  }, 300);
+}
+
+document.querySelector(".right").addEventListener("click", () => {
+  index = (index + 1) % quotes.length;
+  showQuote(index);
+});
+
+document.querySelector(".left").addEventListener("click", () => {
+  index = (index - 1 + quotes.length) % quotes.length;
+  showQuote(index);
+});
+
+
+    </script>
+
+</body>
+
+<footer><a href="form.html">share your thoughts</a></footer>
+
+</html>
